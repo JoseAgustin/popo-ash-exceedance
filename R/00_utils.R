@@ -1,4 +1,4 @@
-# Utilidades: configuración, lectura robusta de NetCDF (Fall3D 7.1/7.2 y v8; en 2018-2023 el atributo TITLE dice 7.2 pero la serie es 7.1), versión, tiempo y rejilla.
+# Utilidades: configuración, lectura robusta de NetCDF (Fall3D 7.2 y v8; abril de 2018 y 8 registros de 2020 son 7.1, ver docs/correccion_c0XM.md), versión, tiempo y rejilla.
 # Autor: Dr. José Agustín García Reynoso (ICAyCC, UNAM) <agustin@atmosfera.unam.mx>. Licencia: MIT.
 suppressPackageStartupMessages({
   library(ncdf4)
@@ -68,7 +68,7 @@ version_label <- function(full) {
   if (as.integer(p[1]) >= 8) p[1] else paste(p[1], p[2], sep = ".")
 }
 
-# Devuelve list(label, full, source). Etiqueta: "7.2" (valor del atributo TITLE; 2018-2023 es en realidad 7.1), "8" o "desconocida"
+# Devuelve list(label, full, source). Etiqueta: "7.2", "8" o "desconocida"
 detect_version <- function(attrs, varname, override = NULL) {
   if (!is.null(override)) return(list(label = if (startsWith(override, "8")) "8" else override,
                                       full = override, source = "config:version_override"))

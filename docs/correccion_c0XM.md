@@ -4,15 +4,15 @@
 
 ## Nota sobre la versión de Fall3D
 
-La serie 2018-2023 se calculó con Fall3D 7.1 (confirmado por el autor). El atributo TITLE de los archivos c0XM dice "Fall3d 7.2 results" y el código lo usa tal cual para detectar la versión, por lo que la columna fall3d_version de las tablas muestra 7.2 para 2018-2023: en estas salidas "7.2" significa el valor del atributo, no la versión real.
+La serie 2018-2023 es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), con una excepción: abril de 2018 y 8 registros de 2020 se calcularon con Fall3D 7.1 (confirmado por el autor); desde febrero de 2017 el sistema opera con 7.2.
 
-Los archivos c0XM de abril de 2018 (aprox. 720 horas por escenario) y 8 registros de 2020 se reemplazaron el 2026-11-27 por una reconstrucción desde los .res.nc actuales (título Fall3d 7.1). Una muestra de 174 .res.nc no reemplazados también lleva el título 7.1 y su contenido coincide con el c0XM, coherente con que toda la serie sea 7.1.
+Abril de 2018 (aprox. 720 horas por escenario: 3 km 720, 5 km 720, 10 km 720) y 8 registros de 2020 (05M: 3; 10M: 5) son de Fall3D 7.1: sus .res.nc actuales (regenerados el 26 y 30 de abril de 2024) llevan TITLE "Fall3d 7.1 results". Los 5 c0XM correspondientes se reemplazaron el 2026-11-27 por una reconstrucción desde esos .res.nc. Son 720 a 725 de las 52 584 horas de 2018-2023 por escenario (1.4 %). Por eso `fall3d_version` = 7.2 en las tablas es correcto para casi toda la serie; en esos 5 escenarios-año, 720-725 horas son 7.1 (ver la columna `nota` de `file_inventory.csv`).
 
-El código no cambia: la detección lee `TITLE` y la excepción solo se documenta, en la columna `nota` de `file_inventory.csv` (claves `replaced_files` y `replaced_note` de `config/config.yml`) y en el atributo global `nota_reemplazo` de `prob_exceedance.nc` (transliterado a ASCII, porque el NetCDF clásico no admite acentos en atributos). Los nombres `prob_exc_v72` y la etiqueta `7.2` / `7.2+8` de las tablas se conservan por compatibilidad.
+El código no cambia: la detección lee `TITLE` del c0XM (7.2) y la excepción solo se documenta, en la columna `nota` de `file_inventory.csv` (claves `replaced_files` y `replaced_note` de `config/config.yml`) y en el atributo global `nota_reemplazo` de `prob_exceedance.nc` (transliterado a ASCII, porque el NetCDF clásico no admite acentos en atributos).
 
-Horas reemplazadas (abril de 2018 más registros de 2020) y fracción de las 52 584 horas de 2018-2023:
+Horas reemplazadas (7.1) y fracción de las 52 584 horas de 2018-2023:
 
-| Escenario | Abril 2018 | Registros 2020 | Total reemplazado | Fracción de 2018-2023 |
+| Escenario | Abril 2018 | Registros 2020 | Total 7.1 | Fracción de 2018-2023 |
 |---|---|---|---|---|
 | 3 km (c03M) | 720 | 0 | 720 | 1.37 % |
 | 5 km (c05M) | 720 | 3 | 723 | 1.38 % |
@@ -61,4 +61,5 @@ La posición de la probabilidad máxima no cambia, salvo en 10M 2018, donde la l
 4. Los cambios en tablas y figuras de `outputs/example/` respecto al repositorio publicado se describen en el historial de git.
 
 ## Pendientes (no realizados; decide el usuario)
-Las salidas aún no reflejan el texto actual de la nota (`outputs/example/` y `outputs/` se generaron con la nota anterior, que hablaba de una excepción de 7.1 dentro de una serie 7.2). Regenerarlas exige volver a correr `python/exceedance.py` y `R/run_all.R`, y copiar de nuevo los archivos de `outputs/example/` que contienen la nota o el valor `7.2`: `file_inventory.csv`, `max_probability.csv`, `summary_scenario_period.csv`, `area_by_probability_level.csv` y `period_definitions.csv`. Los PNG llevan el texto "Fall3D 7.2" en sus figuras.
+- **Verificar con el autor:** Una muestra de 174 .res.nc que no se reemplazaron también lleva el título 7.1 y su contenido coincide con el c0XM. No se sabe cuántas simulaciones más llevan título 7.1: pendiente de verificar con el autor. No se usa para afirmar que la serie sea 7.1.
+- **Regenerar salidas:** `outputs/example/` y `outputs/` se generaron con una nota anterior. Regenerarlas exige volver a correr `python/exceedance.py` y `R/run_all.R` y copiar a `outputs/example/` los archivos que llevan la nota de reemplazo (`file_inventory.csv`, `max_probability.csv`, `summary_scenario_period.csv`, `area_by_probability_level.csv`). La nota del periodo "solo Fall3D 7.2" (2018-2023) se arma en el código (`combo_note`) y no menciona la excepción de 7.1; cambiarla requiere editar código.

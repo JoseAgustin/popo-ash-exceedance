@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reemplaza registros de un c<CASO>-<ANIO>.nc (Fall3D 7.1 con TITLE "7.2", NetCDF clasico) por LOAD nuevo, sin tocar el original.
+"""Reemplaza registros de un c<CASO>-<ANIO>.nc (Fall3D 7.2, NetCDF clasico) por LOAD nuevo, sin tocar el original.
 
 Copia el original a un archivo NUEVO y reescribe solo los registros indicados (LOAD(hora,time,lat,lon); registro i = AAAA-01-01 00:00 + i horas).
 No cambia atributos, formato, dimensiones ni otras variables. Verifica al final bit a bit: registros sin cambio identicos al original,

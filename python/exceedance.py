@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Excedencia de depósito de ceniza (LOAD) en salidas FALL3D (7.1, con TITLE "7.2", y v8) del Popocatépetl.
+"""Excedencia de depósito de ceniza (LOAD) en salidas FALL3D (7.2 y v8; abril de 2018 y 8 registros de 2020 son 7.1) del Popocatépetl.
 
 Autor: Dr. José Agustín García Reynoso (ICAyCC, UNAM) <agustin@atmosfera.unam.mx>
 Licencia: MIT (ver LICENSE).
@@ -10,7 +10,7 @@ frecuencia/probabilidad de LOAD > umbral y métricas horarias (celdas excedidas,
 
 Cada archivo se inspecciona por separado (variable LOAD o tephra_grn_load, dimensiones y
 rejilla reales, versión de Fall3D, tiempo de cada registro); ver python/popo_io.py y docs/datos.md.
-Rejillas distintas (100x100 en Fall3D 7.1/7.2 y 101x101 en v8) se manejan con `grid_policy`
+Rejillas distintas (100x100 en Fall3D 7.2 y 101x101 en v8) se manejan con `grid_policy`
 (config.yml): 'regrid' interpola LOAD a una rejilla común ANTES de comparar con el umbral;
 'native' deja cada año en su rejilla y solo combina años que comparten rejilla.
 
@@ -318,7 +318,7 @@ def table(H, keys, thrs):
 # Hay dos "espacios" de datos: "work" (rejilla de trabajo: común con grid_policy=regrid, nativa con
 # native) y "native" (rejilla de cada archivo, sin interpolar). Para años no interpolados son iguales.
 #   * cada año: espacio work;
-#   * combinado homogéneo (una sola versión de Fall3D, p. ej. 2018-2023 (TITLE 7.2, real 7.1) o 2024-2025 con v8):
+#   * combinado homogéneo (una sola versión de Fall3D, p. ej. 2018-2023 con 7.2 (excepto la nota de 7.1 de abril de 2018 y 2020) o 2024-2025 con v8):
 #     espacio native, sin interpolar (requiere que sus años compartan rejilla nativa);
 #   * combinado de todos los años (mezcla de versiones): espacio work (requiere rejilla común).
 def version_tag(v):
