@@ -4,7 +4,7 @@
 
 ## Nota sobre la versión de Fall3D
 
-La serie 2018-2023 es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), pero el censo del 1 de diciembre de 2026 (atributo `TITLE` de las 157 752 salidas `.res.nc` de 2018-2023) encontró que **5 217 de 157 752 salidas (3.3 %)** (3 escenarios × 52 584 h) se regeneraron con Fall3D 7.1 en abril de 2024. Por año: 2018: 3 903 (abril completo y 1 414 de agosto), 2019: 81, 2020: 8, 2021: 357, 2022: 173, 2023: 695 (298 en junio). De una muestra de 48, 40 son idénticas bit a bit con los c0XM; las otras 8 son los registros de 2020 ya reemplazados. Solo los 5 c0XM reemplazados el 27 de noviembre de 2026 difieren de los .res.nc actuales. Dato sin explicar: la suma de 2018 (3 903) excede en 329 h a abril completo más agosto (3 574). El efecto de 7.1 frente a 7.2 en los resultados no se ha evaluado. Lista hora por hora (horas_7.1.csv) disponible bajo petición al autor.
+La serie 2018-2023 es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), pero el censo del 1 de diciembre de 2026 (atributo `TITLE` de las 157 752 salidas `.res.nc` de 2018-2023) encontró que **5 217 de 157 752 salidas (3.3 %)** (3 escenarios × 52 584 h) se regeneraron con Fall3D 7.1 en abril de 2024. Por año: 2018: 3 903 (abril completo y 1 414 de agosto), 2019: 81, 2020: 8, 2021: 357, 2022: 173, 2023: 695 (298 en junio). De una muestra de 48, 40 son idénticas bit a bit con los c0XM; las otras 8 son los registros de 2020 ya reemplazados. Solo los 5 c0XM reemplazados el 27 de noviembre de 2026 difieren de los .res.nc actuales. Las 3 903 horas 7.1 de 2018 (suma de los 3 escenarios, según `horas_7.1.csv`) se reparten así: abril 2 160 (720 por escenario), agosto 1 414 y 329 en los otros siete meses (mayo 13, junio 41, julio 36, septiembre 35, octubre 109, noviembre 40, diciembre 55). El efecto de 7.1 frente a 7.2 en los resultados no se ha evaluado. Lista hora por hora (horas_7.1.csv) disponible bajo petición al autor.
 
 Los 5 c0XM reemplazados el 2026-11-27 son los únicos que difieren de los .res.nc actuales. El código no cambia: la detección lee `TITLE` del c0XM (7.2) y el censo solo se documenta, en la columna `nota` de `file_inventory.csv` (claves `replaced_files` y `replaced_note` de `config/config.yml`), en la nota del periodo 2018-2023 (`combo_note`) y en el atributo global `nota_reemplazo` de `prob_exceedance.nc` (transliterado a ASCII, porque el NetCDF clásico no admite acentos en atributos).
 
@@ -17,6 +17,9 @@ Horas reemplazadas (7.1) y fracción de las 52 584 horas de 2018-2023:
 | 3 km (c03M) | 720 | 0 | 720 | 1.37 % |
 | 5 km (c05M) | 720 | 3 | 723 | 1.38 % |
 | 10 km (c10M) | 720 | 5 | 725 | 1.38 % |
+
+### Archivos con HH 25-36
+Además de los 24 archivos diarios habituales (HH 01-24), en las salidas de 2017, 2018 y 2019 hay archivos `p_HHh_CCM.res.nc` con HH de 25 a 36. No son simulaciones de 36 horas: duran 8 h (1 h de erupción) como las demás; lo que llega a 36 es la hora de inicio, que cae en el día siguiente (`RUN_START` = 11 + HH h) y repite la hora de inicio de otra simulación (HH 01-12 del directorio siguiente) con un contenido distinto en las parejas comparadas. Suman 8 996 archivos en 2017, 3 219 en 2018 (ene-jun y oct-dic) y 1 767 en ene-feb de 2019 (3 escenarios). Hasta el 18-abr-2018 llegan a HH 36; desde el 19-abr-2018 solo hay HH 25. Los c0XM (`crea_IA.sh`, línea 32), HazardMaps (`hazard_maps.sh`, línea 20) y el censo de versión solo leen HH 01-24, así que el fechado y los denominadores de este repositorio no cambian. En muestras de 30 + 30 archivos (abril de 2018 y ene-feb de 2019) los 60 son Fall3D 7.2. Sin verificar: el título de los extras de 2017 y el alcance del truncamiento de `p_30h_03M` (2 tiempos en 17 de 17 días de abril de 2018).
 
 ## Hallazgo
 
@@ -61,5 +64,5 @@ La posición de la probabilidad máxima no cambia, salvo en 10M 2018, donde la l
 4. Los cambios en tablas y figuras de `outputs/example/` respecto al repositorio publicado se describen en el historial de git.
 
 ## Pendientes (no realizados; decide el usuario)
-- **Efecto de 7.1 frente a 7.2:** no se ha evaluado. Falta explicar el exceso de 329 h en 2018 (3 903 frente a 3 574 de abril completo más agosto).
+- **Efecto de 7.1 frente a 7.2:** no se ha evaluado. El desglose mensual de las horas 7.1 de 2018 está en la nota de versión.
 - **Salidas regeneradas con la nota del censo (2026-12):** `file_inventory.csv`, `max_probability.csv`, `summary_scenario_period.csv` y `area_by_probability_level.csv` de `outputs/example/` se regeneraron solo para actualizar el texto de nota; los valores numéricos son idénticos (tolerancia 1e-6).
