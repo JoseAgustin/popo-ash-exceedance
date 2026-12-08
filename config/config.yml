@@ -24,13 +24,12 @@ variable_candidates: [LOAD, tephra_grn_load]
 version_override: []
 # Archivos cuyos registros se reemplazaron por una reconstruccion desde los .res.nc actuales. La nota se agrega a
 # `nota` de file_inventory.csv y al atributo global `nota_reemplazo` del NetCDF. Solo documenta. La serie 2018-2023
-# es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), con una excepcion: abril de 2018 y 8 registros de 2020
-# se calcularon con Fall3D 7.1 (confirmado por el autor; desde febrero de 2017 el sistema opera con 7.2).
-# Ver docs/correccion_c0XM.md.
+# es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma); el censo del 1-dic-2026 encontro 5 217 de 157 752 salidas (3.3 %)
+# calculadas con Fall3D 7.1. Ver docs/correccion_c0XM.md.
 replaced_files: ["c03M-2018", "c05M-2018", "c10M-2018", "c05M-2020", "c10M-2020"]
-replaced_note: "abril 2018 y 8 registros de 2020 reemplazados el 2026-11-27; .res.nc con TITLE 7.1; el resto 2018-2023 es 7.2"
+replaced_note: "c0XM reemplazado el 2026-11-27 (reconstruccion desde los .res.nc actuales, TITLE 7.1); 2018-2023 es Fall3D 7.2 con 5 217 de 157 752 salidas (3.3 %) calculadas con 7.1 (censo del 1-dic-2026)"
 
-# --- Rejilla: Fall3D 7.2 (2018-2023, salvo abril de 2018 y 8 registros de 2020 con 7.1) es 100x100 y Fall3D v8 (2024-2025) es 101x101, mismo dominio ---
+# --- Rejilla: Fall3D 7.2 (2018-2023; 3.3 % de las salidas con 7.1) es 100x100 y Fall3D v8 (2024-2025) es 101x101, mismo dominio ---
 # regrid: LOAD de cada año se interpola (bilineal) a una rejilla común ANTES de compararlo con el
 #         umbral; permite combinar todos los años. La rejilla común tiene regrid_n x regrid_n nodos
 #         sobre domain_lon/domain_lat (100 = la de 2018-2023, que queda sin interpolar; 101 = la de v8).

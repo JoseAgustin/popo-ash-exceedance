@@ -4,15 +4,15 @@
 
 ## Nota sobre la versión de Fall3D
 
-La serie 2018-2023 es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), con una excepción: abril de 2018 y 8 registros de 2020 se calcularon con Fall3D 7.1 (confirmado por el autor); desde febrero de 2017 el sistema opera con 7.2.
+La serie 2018-2023 es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), pero el censo del 1 de diciembre de 2026 (atributo `TITLE` de las 157 752 salidas `.res.nc` de 2018-2023) encontró que **5 217 de 157 752 salidas (3.3 %)** (3 escenarios × 52 584 h) se regeneraron con Fall3D 7.1 en abril de 2024. Por año: 2018: 3 903 (abril completo y 1 414 de agosto), 2019: 81, 2020: 8, 2021: 357, 2022: 173, 2023: 695 (298 en junio). De una muestra de 48, 40 son idénticas bit a bit con los c0XM; las otras 8 son los registros de 2020 ya reemplazados. Solo los 5 c0XM reemplazados el 27 de noviembre de 2026 difieren de los .res.nc actuales. Dato sin explicar: la suma de 2018 (3 903) excede en 329 h a abril completo más agosto (3 574). El efecto de 7.1 frente a 7.2 en los resultados no se ha evaluado. Lista hora por hora (horas_7.1.csv) disponible bajo petición al autor.
 
-Abril de 2018 (aprox. 720 horas por escenario: 3 km 720, 5 km 720, 10 km 720) y 8 registros de 2020 (05M: 3; 10M: 5) son de Fall3D 7.1: sus .res.nc actuales (regenerados el 26 y 30 de abril de 2024) llevan TITLE "Fall3d 7.1 results". Los 5 c0XM correspondientes se reemplazaron el 2026-11-27 por una reconstrucción desde esos .res.nc. Son 720 a 725 de las 52 584 horas de 2018-2023 por escenario (1.4 %). Por eso `fall3d_version` = 7.2 en las tablas es correcto para casi toda la serie; en esos 5 escenarios-año, 720-725 horas son 7.1 (ver la columna `nota` de `file_inventory.csv`).
+Los 5 c0XM reemplazados el 2026-11-27 son los únicos que difieren de los .res.nc actuales. El código no cambia: la detección lee `TITLE` del c0XM (7.2) y el censo solo se documenta, en la columna `nota` de `file_inventory.csv` (claves `replaced_files` y `replaced_note` de `config/config.yml`), en la nota del periodo 2018-2023 (`combo_note`) y en el atributo global `nota_reemplazo` de `prob_exceedance.nc` (transliterado a ASCII, porque el NetCDF clásico no admite acentos en atributos).
 
-El código no cambia: la detección lee `TITLE` del c0XM (7.2) y la excepción solo se documenta, en la columna `nota` de `file_inventory.csv` (claves `replaced_files` y `replaced_note` de `config/config.yml`) y en el atributo global `nota_reemplazo` de `prob_exceedance.nc` (transliterado a ASCII, porque el NetCDF clásico no admite acentos en atributos).
+La tabla siguiente cuenta solo las horas de los c0XM reemplazados el 2026-11-27 (abril de 2018 y 8 registros de 2020). No es el total de horas con 7.1: el censo del 1-dic-2026 encontró 5 217 de 157 752 salidas (3.3 %) con título 7.1 en 2018-2023, y en las demás una muestra de 48 coincide bit a bit con los c0XM.
 
 Horas reemplazadas (7.1) y fracción de las 52 584 horas de 2018-2023:
 
-| Escenario | Abril 2018 | Registros 2020 | Total 7.1 | Fracción de 2018-2023 |
+| Escenario | Abril 2018 | Registros 2020 | Total reemplazado | Fracción de 2018-2023 |
 |---|---|---|---|---|
 | 3 km (c03M) | 720 | 0 | 720 | 1.37 % |
 | 5 km (c05M) | 720 | 3 | 723 | 1.38 % |
@@ -61,5 +61,5 @@ La posición de la probabilidad máxima no cambia, salvo en 10M 2018, donde la l
 4. Los cambios en tablas y figuras de `outputs/example/` respecto al repositorio publicado se describen en el historial de git.
 
 ## Pendientes (no realizados; decide el usuario)
-- **Verificar con el autor:** Una muestra de 174 .res.nc que no se reemplazaron también lleva el título 7.1 y su contenido coincide con el c0XM. No se sabe cuántas simulaciones más llevan título 7.1: pendiente de verificar con el autor. No se usa para afirmar que la serie sea 7.1.
-- **Regenerar salidas:** `outputs/example/` y `outputs/` se generaron con una nota anterior. Regenerarlas exige volver a correr `python/exceedance.py` y `R/run_all.R` y copiar a `outputs/example/` los archivos que llevan la nota de reemplazo (`file_inventory.csv`, `max_probability.csv`, `summary_scenario_period.csv`, `area_by_probability_level.csv`). La nota del periodo "solo Fall3D 7.2" (2018-2023) se arma en el código (`combo_note`) y no menciona la excepción de 7.1; cambiarla requiere editar código.
+- **Efecto de 7.1 frente a 7.2:** no se ha evaluado. Falta explicar el exceso de 329 h en 2018 (3 903 frente a 3 574 de abril completo más agosto).
+- **Salidas regeneradas con la nota del censo (2026-12):** `file_inventory.csv`, `max_probability.csv`, `summary_scenario_period.csv` y `area_by_probability_level.csv` de `outputs/example/` se regeneraron solo para actualizar el texto de nota; los valores numéricos son idénticos (tolerancia 1e-6).

@@ -28,7 +28,7 @@ summary_table <- function(H, keys, thrs) {
 
 # Periodos combinados. Hay dos "espacios" de datos: "work" (rejilla de trabajo) y "native" (rejilla de
 # cada archivo, sin interpolar; igual a work en años no interpolados).
-#   * combinado homogéneo (una sola versión de Fall3D, p. ej. 2018-2023 con 7.2 (excepto la nota de 7.1 de abril de 2018 y 2020) o 2024-2025 con v8):
+#   * combinado homogéneo (una sola versión de Fall3D, p. ej. 2018-2023 con 7.2 (con 3.3 % de las salidas en 7.1 según el censo del 1-dic-2026) o 2024-2025 con v8):
 #     espacio native (requiere que sus años compartan rejilla nativa);
 #   * combinado de todos los años (mezcla de versiones): espacio work (requiere rejilla común).
 # Con una sola versión solo hay el combinado "todos". yinfo: lista nombrada por año (character).
@@ -57,9 +57,15 @@ build_combos <- function(yinfo) {
   c(combos, list(mk("todos", years, "work")))
 }
 
+NOTE_72 <- "Fall3D 7.2 (5 217 de 157 752 salidas, 3.3 %, calculadas con 7.1; censo del 1-dic-2026)"
+
 combo_note <- function(cmb, scen_years, ystat) {
   parts <- character()
-  if (cmb$kind == "homogeneo") parts <- sprintf("solo Fall3D %s, rejilla nativa %s", cmb$version, cmb$grid)
+  if (cmb$kind == "homogeneo") {
+    # 2018-2023: la nota cita el censo de versión (5 217 de 157 752 salidas con 7.1)
+    parts <- if (cmb$version == "7.2") sprintf("%s, rejilla nativa %s", NOTE_72, cmb$grid)
+             else sprintf("solo Fall3D %s, rejilla nativa %s", cmb$version, cmb$grid)
+  }
   else if (grepl("+", cmb$version, fixed = TRUE))
     parts <- sprintf("mezcla Fall3D %s: puede reflejar el cambio de versión del modelo", cmb$version)
   for (y in cmb$years) {

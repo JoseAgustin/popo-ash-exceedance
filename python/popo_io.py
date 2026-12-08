@@ -6,7 +6,7 @@ Licencia: MIT (ver LICENSE).
 Qué se detecta en cada archivo (nada se asume por el año):
   * variable de depósito: la primera de `variable_candidates` presente (LOAD, tephra_grn_load);
   * dimensiones (registros, lat, lon) a partir de las dimensiones reales de esa variable;
-  * versión de Fall3D: atributo TITLE ("Fall3d 7.2 results"; abril de 2018 y 8 registros de 2020 son 7.1, ver docs/correccion_c0XM.md) o Code_version / source ("... 8.0.1");
+  * versión de Fall3D: atributo TITLE ("Fall3d 7.2 results"; 5 217 de 157 752 salidas de 2018-2023, 3.3 %, son 7.1; ver docs/correccion_c0XM.md) o Code_version / source ("... 8.0.1");
   * tiempo de cada registro: variable `horas` si trae un valor por registro; si es escalar o
     constante (caso 2018-2023, vale 0) se usa el índice del registro (hora del año).
 """

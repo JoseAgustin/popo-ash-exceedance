@@ -14,23 +14,19 @@ El patrón de nombre es `file_pattern: "{scenario}-{year}.nc"` (config). Copias 
 
 | | 2018-2023 | 2024 y 2025 |
 |---|---|---|
-| Fall3D | 7.2 (salvo abril de 2018 y 8 registros de 2020: 7.1) | 8 (8.0.1 y 8.2.1) |
+| Fall3D | 7.2 (5 217 de 157 752 salidas, 3.3 %, calculadas con 7.1) | 8 (8.0.1 y 8.2.1) |
 | Variable en `c*-AAAA.nc` | `LOAD` | `LOAD` (crea_IA.sh 2.0 lee `tephra_grn_load` y la renombra); se acepta también `tephra_grn_load` |
 | Rejilla | 100 × 100 (~0,0404°, ~4,5 km) | 101 × 101 (0,04°) |
 | Dominio | lon −100,62 a −96,62; lat 17,02 a 21,02 | el mismo |
 | `horas` | escalar igual a 0 (crea_IA.sh 1.0) | un valor por registro: horas desde `AAAA-01-01 00:00` |
-| Identificación | atributo global `TITLE = "Fall3d 7.2 results"` (en abril de 2018 y 8 registros de 2020 los `.res.nc` dicen `Fall3d 7.1 results`, pero el c0XM conserva su atributo `TITLE` = 7.2: los archivos corregidos mantienen los atributos globales del original) | atributo `source = "FALL3D model version 8.0.1"` o `Code_version = "8.2.1"` |
+| Identificación | atributo global `TITLE = "Fall3d 7.2 results"` (5 217 de 157 752 `.res.nc` dicen `Fall3d 7.1 results`, pero el c0XM conserva su atributo `TITLE` = 7.2: los archivos corregidos mantienen los atributos globales del original) | atributo `source = "FALL3D model version 8.0.1"` o `Code_version = "8.2.1"` |
 
 Común a ambas versiones: `LOAD(hora, time, lat, lon)` en kg/m2, `time` de tamaño 1, `hora` como dimensión de registro. Cráter: 19,023 N, −98,622 E.
 
-### Excepción de Fall3D 7.1 en 2018-2023
-La serie 2018-2023 es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), con una excepción: abril de 2018 y 8 registros de 2020 se calcularon con Fall3D 7.1 (confirmado por el autor); desde febrero de 2017 el sistema opera con 7.2.
+### Fall3D 7.1 en 2018-2023 (censo del 1-dic-2026)
+La serie 2018-2023 es Fall3D 7.2 (el atributo TITLE de los c0XM lo confirma), pero el censo del 1 de diciembre de 2026 (atributo `TITLE` de las 157 752 salidas `.res.nc` de 2018-2023) encontró que **5 217 de 157 752 salidas (3.3 %)** (3 escenarios × 52 584 h) se regeneraron con Fall3D 7.1 en abril de 2024. Por año: 2018: 3 903 (abril completo y 1 414 de agosto), 2019: 81, 2020: 8, 2021: 357, 2022: 173, 2023: 695 (298 en junio). De una muestra de 48, 40 son idénticas bit a bit con los c0XM; las otras 8 son los registros de 2020 ya reemplazados. Solo los 5 c0XM reemplazados el 27 de noviembre de 2026 difieren de los .res.nc actuales. Dato sin explicar: la suma de 2018 (3 903) excede en 329 h a abril completo más agosto (3 574). El efecto de 7.1 frente a 7.2 en los resultados no se ha evaluado. Lista hora por hora (horas_7.1.csv) disponible bajo petición al autor.
 
-Abril de 2018 (aprox. 720 horas por escenario: 3 km 720, 5 km 720, 10 km 720) y 8 registros de 2020 (05M: 3; 10M: 5) son de Fall3D 7.1: sus .res.nc actuales (regenerados el 26 y 30 de abril de 2024) llevan TITLE "Fall3d 7.1 results". Los 5 c0XM correspondientes se reemplazaron el 2026-11-27 por una reconstrucción desde esos .res.nc. Son 720 a 725 de las 52 584 horas de 2018-2023 por escenario (1.4 %). Por eso `fall3d_version` = 7.2 en las tablas es correcto para casi toda la serie; en esos 5 escenarios-año, 720-725 horas son 7.1 (ver la columna `nota` de `file_inventory.csv`).
-
-Los cinco archivos (`c03M-2018`, `c05M-2018`, `c10M-2018`, `c05M-2020`, `c10M-2020`) se documentan en la columna `nota` de `file_inventory.csv` (claves `replaced_files` y `replaced_note` de `config/config.yml`), en el atributo `nota_reemplazo` de `prob_exceedance.nc` y en `docs/correccion_c0XM.md`.
-
-**Pendiente de verificar con el autor.** Una muestra de 174 .res.nc que no se reemplazaron también lleva el título 7.1 y su contenido coincide con el c0XM. No se sabe cuántas simulaciones más llevan título 7.1: pendiente de verificar con el autor. No se usa para afirmar que la serie sea 7.1.
+Los cinco archivos reemplazados (`c03M-2018`, `c05M-2018`, `c10M-2018`, `c05M-2020`, `c10M-2020`) se documentan en la columna `nota` de `file_inventory.csv` (claves `replaced_files` y `replaced_note` de `config/config.yml`), en el atributo `nota_reemplazo` de `prob_exceedance.nc` y en `docs/correccion_c0XM.md`.
 
 ## Qué detecta el código en cada archivo
 Nada se fija por año; todo se lee del archivo (`python/popo_io.py`, `R/00_utils.R`):

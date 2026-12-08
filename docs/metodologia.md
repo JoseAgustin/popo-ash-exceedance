@@ -31,7 +31,7 @@ La excedencia es una función no lineal (escalón) de `LOAD`. Interpolar el camp
 
 ## Periodos
 - Cada año por separado (`period = AAAA`).
-- **Combinados homogéneos** (`kind = homogeneo`): uno por versión de Fall3D con al menos dos años, calculado en la **rejilla nativa** de esa versión, sin interpolar: 2018-2023 (7.2, 100 × 100; abril de 2018 y 8 registros de 2020 se calcularon con 7.1, ver `docs/correccion_c0XM.md`) y 2024-2025 (v8, 101 × 101). Son las referencias para comparar dentro de una versión. En el NetCDF: `prob_exc_v72` (en `prob_exceedance.nc`) y `prob_exc_v8` (en `prob_exceedance_101x101.nc`).
+- **Combinados homogéneos** (`kind = homogeneo`): uno por versión de Fall3D con al menos dos años, calculado en la **rejilla nativa** de esa versión, sin interpolar: 2018-2023 (7.2, 100 × 100; 5 217 de 157 752 salidas, 3.3 %, se calcularon con 7.1; ver `docs/correccion_c0XM.md`) y 2024-2025 (v8, 101 × 101). Son las referencias para comparar dentro de una versión. En el NetCDF: `prob_exc_v72` (en `prob_exceedance.nc`) y `prob_exc_v8` (en `prob_exceedance_101x101.nc`).
 - **Combinado de todos los años** (`kind = todos`): 2018-2025 (7.2 + 8) en la rejilla común. Su nota advierte que una diferencia puede deberse al cambio de versión del modelo.
 - Si todos los años son de la misma versión solo hay un combinado (`todos`). `period_definitions.csv` lista los periodos con años, versión, rejilla y estado.
 - 2018-2023 y 2024-2025 tienen rejillas distintas, así que sus mapas no se restan celda a celda; para compararlos usa las tablas (área, horas, probabilidad máxima) o los años v8 en la rejilla común.

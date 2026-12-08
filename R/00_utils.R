@@ -1,4 +1,4 @@
-# Utilidades: configuración, lectura robusta de NetCDF (Fall3D 7.2 y v8; abril de 2018 y 8 registros de 2020 son 7.1, ver docs/correccion_c0XM.md), versión, tiempo y rejilla.
+# Utilidades: configuración, lectura robusta de NetCDF (Fall3D 7.2 y v8; 5 217 de 157 752 salidas de 2018-2023, 3.3 %, son 7.1; ver docs/correccion_c0XM.md), versión, tiempo y rejilla.
 # Autor: Dr. José Agustín García Reynoso (ICAyCC, UNAM) <agustin@atmosfera.unam.mx>. Licencia: MIT.
 suppressPackageStartupMessages({
   library(ncdf4)

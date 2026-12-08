@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Excedencia de depósito de ceniza (LOAD) en salidas FALL3D (7.2 y v8; abril de 2018 y 8 registros de 2020 son 7.1) del Popocatépetl.
+"""Excedencia de depósito de ceniza (LOAD) en salidas FALL3D (7.2 y v8; 5 217 de 157 752 salidas de 2018-2023, 3.3 %, son 7.1: censo del 1-dic-2026) del Popocatépetl.
 
 Autor: Dr. José Agustín García Reynoso (ICAyCC, UNAM) <agustin@atmosfera.unam.mx>
 Licencia: MIT (ver LICENSE).
@@ -318,7 +318,7 @@ def table(H, keys, thrs):
 # Hay dos "espacios" de datos: "work" (rejilla de trabajo: común con grid_policy=regrid, nativa con
 # native) y "native" (rejilla de cada archivo, sin interpolar). Para años no interpolados son iguales.
 #   * cada año: espacio work;
-#   * combinado homogéneo (una sola versión de Fall3D, p. ej. 2018-2023 con 7.2 (excepto la nota de 7.1 de abril de 2018 y 2020) o 2024-2025 con v8):
+#   * combinado homogéneo (una sola versión de Fall3D, p. ej. 2018-2023 con 7.2 (con 3.3 % de las salidas en 7.1 según el censo del 1-dic-2026) o 2024-2025 con v8):
 #     espacio native, sin interpolar (requiere que sus años compartan rejilla nativa);
 #   * combinado de todos los años (mezcla de versiones): espacio work (requiere rejilla común).
 def version_tag(v):
@@ -350,10 +350,16 @@ def build_combos(yinfo):
     return combos + [mk("todos", years, "work")]
 
 
+NOTE_72 = "Fall3D 7.2 (5 217 de 157 752 salidas, 3.3 %, calculadas con 7.1; censo del 1-dic-2026)"
+
+
 def combo_note(c, scen_years, ystat):
     parts = []
     if c["kind"] == "homogeneo":
-        parts.append(f"solo Fall3D {c['version']}, rejilla nativa {c['grid']}")
+        if c["version"] == "7.2":    # 2018-2023: la nota cita el censo de versión (5 217 de 157 752 salidas con 7.1)
+            parts.append(f"{NOTE_72}, rejilla nativa {c['grid']}")
+        else:
+            parts.append(f"solo Fall3D {c['version']}, rejilla nativa {c['grid']}")
     elif "+" in c["version"]:
         parts.append(f"mezcla Fall3D {c['version']}: puede reflejar el cambio de versión del modelo")
     for y in c["years"]:
