@@ -36,7 +36,7 @@ replaced_note: "c0XM reemplazado el 2026-11-27 (reconstruccion desde los .res.nc
 # native: cada año en su rejilla; solo se combinan años con la misma rejilla (2018-2023 por un lado,
 #         2024-2025 por otro) y no hay periodo combinado de todos los años.
 # Decisión del proyecto: rejilla común 100x100 (2018-2023 sin interpolar; 2024-2025 interpolados).
-# Los combinados de una sola versión (2018-2023, 7.2 con esa excepcion de 7.1; 2024-2025 con v8) se calculan siempre en su
+# Los combinados de una sola versión (2018-2023, 7.2 con 5 217 de 157 752 salidas (3.3 %) calculadas con 7.1, censo del 1-dic-2026; 2024-2025 con v8) se calculan siempre en su
 # rejilla nativa sin interpolar; el de todos los años (2018-2025) en la rejilla común.
 grid_policy: regrid
 regrid_n: 100
