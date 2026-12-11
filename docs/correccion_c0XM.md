@@ -64,5 +64,5 @@ La posición de la probabilidad máxima no cambia, salvo en 10M 2018, donde la l
 4. Los cambios en tablas y figuras de `outputs/example/` respecto al repositorio publicado se describen en el historial de git.
 
 ## Pendientes (no realizados; decide el usuario)
-- **Efecto de 7.1 frente a 7.2:** el autor indica que el cálculo de Fall3D no cambia entre ambas versiones (ver «Efecto de la versión» en `docs/datos.md`); no se ha medido con la misma meteorología. El desglose mensual de las horas 7.1 de 2018 está en la nota de versión.
+- **Efecto de 7.1 frente a 7.2:** el autor indicó que el cálculo de Fall3D no cambia entre ambas versiones, pero una comparación del código (11-dic-2026) no lo confirma; el efecto sobre el depósito no está medido (ver «Efecto de la versión» en `docs/datos.md`). El desglose mensual de las horas 7.1 de 2018 está en la nota de versión.
 - **Salidas regeneradas con la nota del censo (2026-12):** `file_inventory.csv`, `max_probability.csv`, `summary_scenario_period.csv` y `area_by_probability_level.csv` de `outputs/example/` se regeneraron solo para actualizar el texto de nota; los valores numéricos son idénticos (tolerancia 1e-6).
